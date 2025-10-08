@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer de Poker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Teko:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <div class="main-content-column">
+            <header class="main-header"><div class="logo-container"><img src="logo.png" alt="Logo da Equipe" id="logo"></div></header>
+            <main>
+                <div class="game-info">
+                    <p>INÍCIO: <span id="start-time">--:--:--</span></p>
+                    <p>DURAÇÃO: <span id="duration-time">00:00:00</span></p>
+                    <p id="stage-display">ETAPA: --</p>
+                </div>
+                <div class="timer-display">
+                    <h1 id="level-title">NÍVEL 1</h1>
+                    <div id="timer">15:00</div>
+                    <div class="blinds-info">
+                        <p id="current-blinds">BLINDS: 200 / 400 | ANTE: 400</p>
+                        <p id="next-blinds">PRÓXIMA BLIND: 300 / 600 | ANTE: 600</p>
+                    </div>
+                </div>
+            </main>
+            <footer>
+                <div class="controls"><button id="manage-game-btn">GERENCIAR PARTIDA</button><button id="manage-blinds-btn">GERENCIAR BLINDS</button><button id="manage-prizes-btn">GERENCIAR PREMIAÇÃO</button><button id="restart-game-btn">REINICIAR GAME</button><button id="undo-action-btn">DESFAZER AÇÃO</button><button id="history-btn">VER HISTÓRICO</button></div>
+                <div class="timer-controls"><button id="prev-level-btn" title="Voltar Nível">&lt;&lt;</button><button id="play-pause-btn">INICIAR</button><button id="next-level-btn" title="Avançar Nível">&gt;&gt;</button></div>
+            </footer>
+        </div>
+
+        <div class="sidebar-column" id="sidebar">
+            <div class="panel" id="final-prize-panel"><h3>PREMIAÇÃO</h3><ul id="final-prize-list"></ul></div>
+            <div class="panel" id="final-ranking-panel"><h3 id="final-ranking-title">RANKING DA ETAPA</h3><ul id="final-ranking-list"></ul></div>
+            <div class="panel" id="players-panel"><h3 id="player-panel-title">JOGADORES</h3><ul id="player-list"></ul></div>
+            <div class="panel" id="eliminated-panel"><h4>ELIMINADOS:</h4><div class="scrolling-list-container"><ul id="eliminated-list"></ul></div></div>
+        </div>
+    </div>
+
+    <div id="manage-game-modal" class="modal"><div class="modal-content"><span class="close-btn">&times;</span><h2>Gerenciar Partida</h2><label for="stage-number">Número da Etapa:</label><input type="text" id="stage-number" placeholder="Ex: 1, 2, 3..."><label for="player-names">Cole a lista de jogadores:</label><textarea id="player-names" rows="10" placeholder="Cole a lista aqui..."></textarea><button id="save-game-btn">SALVAR E INICIAR</button></div></div>
+    <div id="manage-prizes-modal" class="modal"><div class="modal-content"><span class="close-btn">&times;</span><h2>Gerenciar Premiação</h2><label>Defina os valores da premiação:</label><div class="prize-inputs"><div><label for="prize-1">1º:</label><input type="text" id="prize-1" placeholder="R$"></div><div><label for="prize-2">2º:</label><input type="text" id="prize-2" placeholder="R$"></div><div><label for="prize-3">3º:</label><input type="text" id="prize-3" placeholder="R$"></div><div><label for="prize-4">4º:</label><input type="text" id="prize-4" placeholder="R$"></div><div><label for="prize-5">5º:</label><input type="text" id="prize-5" placeholder="R$"></div><div><label for="prize-6">6º:</label><input type="text" id="prize-6" placeholder="R$"></div></div><button id="save-prizes-btn">SALVAR PREMIAÇÃO</button></div></div>
+    <div id="manage-blinds-modal" class="modal"><div class="modal-content"><span class="close-btn">&times;</span><h2>Gerenciar Estrutura de Blinds</h2><div id="blinds-editor-container"></div><div class="editor-actions"><button id="add-level-btn">+ Adicionar Nível</button><button id="add-break-btn">+ Adicionar Intervalo</button></div><button id="save-blinds-btn">SALVAR E FECHAR</button></div></div>
+    <div id="history-modal" class="modal"><div class="modal-content"><span class="close-btn">&times;</span><h2>Histórico de Partidas</h2><div id="history-content"></div><button id="clear-history-btn" class="danger-btn">ZERAR HISTÓRICO</button></div></div>
+    
+</body>
+<script src="script.js"></script>
+</html>
